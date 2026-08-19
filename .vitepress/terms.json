@@ -1,0 +1,326 @@
+{
+  "PTY": {
+    "phonetic": "ˌpiː tiː waɪ",
+    "en": "Pseudo-terminal. A device that emulates a real terminal for interactive processes.",
+    "zh": "伪终端。模拟真实终端设备的程序接口，让交互式程序以为自己在和真终端对话。",
+    "category": "Platform"
+  },
+  "MCP": {
+    "phonetic": "ˌem siː ˈpiː",
+    "en": "Model Context Protocol. An open standard for connecting AI models to external tools and data sources.",
+    "zh": "模型上下文协议。一个开放标准，把 AI 模型连到外部工具和数据源。Pi 默认不内置，靠扩展添加。",
+    "category": "Protocol"
+  },
+  "JSONL": {
+    "phonetic": "ˌdʒeɪ es ɒn ˈel",
+    "en": "JSON Lines. One JSON object per line, for streaming append-only logs.",
+    "zh": "JSON 行格式。每行一个 JSON 对象，适合流式追加日志。Pi 会话文件就是这种格式。",
+    "category": "Data"
+  },
+  "Agent Loop": {
+    "phonetic": "ˈeɪdʒənt luːp",
+    "en": "Core request-response cycle: LLM generates tool calls, harness executes them, feeds results back.",
+    "zh": "智能体循环。LLM 生成工具调用→框架执行→把结果喂回 LLM，如此反复直到任务完成。",
+    "category": "Concept"
+  },
+  "Compaction": {
+    "phonetic": "kəmˈpækʃən",
+    "en": "Summarizing old context to free token budget near the context window limit.",
+    "zh": "压缩。接近上下文窗口上限时，把旧消息总结成摘要，腾出 token 空间继续对话。",
+    "category": "Session"
+  },
+  "Progressive Disclosure": {
+    "phonetic": "prəˈɡresɪv dɪsˈkloʊʒər",
+    "en": "Revealing info incrementally: list skills in prompt, load full content only on demand.",
+    "zh": "渐进式披露。先在提示里列出技能名，模型需要时才读完整内容。省 token。",
+    "category": "Concept"
+  },
+  "PKCE": {
+    "phonetic": "pɪkˈsiː",
+    "en": "Proof Key for Code Exchange. OAuth 2.0 extension using a code verifier and challenge.",
+    "zh": "代码交换证明密钥。OAuth 2.0 扩展，用 verifier 和 challenge 防止授权码被截获。",
+    "category": "Auth"
+  },
+  "SSE": {
+    "phonetic": "ˌes es ˈiː",
+    "en": "Server-Sent Events. HTTP-based streaming push protocol.",
+    "zh": "服务器发送事件。基于 HTTP 的流式推送协议，模型流式输出常用这个。",
+    "category": "Protocol"
+  },
+  "TypeBox": {
+    "phonetic": "taɪp bɒks",
+    "en": "TypeScript library for JSON Schema types with compile-time inference.",
+    "zh": "TypeScript 库，生成 JSON Schema 并带编译期类型推断。Pi 用它定义工具参数 schema。",
+    "category": "Tooling"
+  },
+  "jiti": {
+    "phonetic": "ˈdʒɪti",
+    "en": "Just-In-Time TypeScript/ESM transpiler for Node.js, loads .ts files directly without build step.",
+    "zh": "即时 TypeScript 转译器。让 Pi 不用预编译就能直接加载 .ts 扩展文件。",
+    "category": "Tooling"
+  },
+  "ripgrep": {
+    "phonetic": "rɪp ɡrep",
+    "en": "Fast recursive search tool (rg) respecting .gitignore, written in Rust.",
+    "zh": "极速递归搜索工具（命令名 rg）。尊重 .gitignore，Rust 写的。Pi 的 grep 工具底层就是它。",
+    "category": "Tooling"
+  },
+  "fd": {
+    "phonetic": "ef ˈdiː",
+    "en": "Simple, fast alternative to find for file name pattern matching.",
+    "zh": "比 find 更简单更快的文件名搜索工具。Pi 的 find 工具底层就是它。",
+    "category": "Tooling"
+  },
+  "OAuth": {
+    "phonetic": "ˈoʊæθ",
+    "en": "Open authorization protocol for delegated access without sharing credentials.",
+    "zh": "开放授权协议。让用户不交出密码就能授权第三方访问。Pi 用它登录 Claude/GPT 等订阅。",
+    "category": "Auth"
+  },
+  "RAG": {
+    "phonetic": "ræɡ",
+    "en": "Retrieval-Augmented Generation. Fetching documents to ground LLM responses.",
+    "zh": "检索增强生成。先检索相关文档，再让模型基于文档回答，减少幻觉。",
+    "category": "Concept"
+  },
+  "Context Window": {
+    "phonetic": "ˈkɒntekst ˈwɪndoʊ",
+    "en": "Maximum tokens a model processes in a single request.",
+    "zh": "上下文窗口。模型一次请求能处理的最大 token 数。Pi 的极简提示帮它省窗口。",
+    "category": "Provider"
+  },
+  "Token": {
+    "phonetic": "ˈtoʊkən",
+    "en": "Unit of text a model processes. ~4 chars or 0.75 words for English.",
+    "zh": "词元。模型处理文本的最小单位。英文约 4 字符或 0.75 词算一个 token。",
+    "category": "Provider"
+  },
+  "Harness": {
+    "phonetic": "ˈhɑːrnɪs",
+    "en": "Runtime framework orchestrating agent execution and tool dispatch.",
+    "zh": "运行框架。编排智能体执行流程、分发工具调用的那层代码。Pi 自己就是个 harness。",
+    "category": "Architecture"
+  },
+  "AgentLane": {
+    "phonetic": "ˈeɪdʒənt leɪn",
+    "en": "Conversational lane with prompt(), skill(), compact() methods. A branch within a session.",
+    "zh": "智能体车道。会话里的一条对话分支，提供 prompt/skill/compact 等方法。",
+    "category": "Architecture"
+  },
+  "ExtensionFactory": {
+    "phonetic": "ɪkˈstenʃən ˈfæktəri",
+    "en": "Function (pi: ExtensionAPI) => void that registers tools, commands, event handlers.",
+    "zh": "扩展工厂函数。接收 pi API 对象，在里面注册工具、命令、事件处理器。",
+    "category": "Architecture"
+  },
+  "Session Entry": {
+    "phonetic": "ˈseʃən ˈentri",
+    "en": "Node in session tree: user message, assistant record, lane, compaction summary.",
+    "zh": "会话条目。会话树里的一个节点：用户消息、模型回复、车道、压缩摘要等。",
+    "category": "Session"
+  },
+  "Branch": {
+    "phonetic": "bræntʃ",
+    "en": "Divergent conversation path via /fork or /clone. All branches coexist in one file.",
+    "zh": "分支。通过 /fork 或 /clone 产生的岔路。所有分支共存于一个会话文件里。",
+    "category": "Session"
+  },
+  "Event Bus": {
+    "phonetic": "ɪˈvent bʌs",
+    "en": "Pub/sub dispatcher sending 35 lifecycle events to extension handlers.",
+    "zh": "事件总线。发布订阅模式，把 35 种生命周期事件分发给扩展处理器。",
+    "category": "Architecture"
+  },
+  "Tool Execution Mode": {
+    "phonetic": "tuːl ˌeksɪˈkjuːʃən moʊd",
+    "en": "Parallel (default) or sequential. Sequential if any tool in batch declares it.",
+    "zh": "工具执行模式。默认并行，批次里任一工具声明 sequential 就串行。",
+    "category": "Concept"
+  },
+  "stopReason": {
+    "phonetic": "stɒp ˈriːzən",
+    "en": "Model termination signal: end_turn, tool_use, length, stop_sequence.",
+    "zh": "停止原因。模型终止的信号：正常结束、要调工具、长度截断、命中停止序列等。",
+    "category": "Provider"
+  },
+  "Skill": {
+    "phonetic": "skɪl",
+    "en": "SKILL.md with YAML frontmatter listing an invocable capability. Loaded on demand.",
+    "zh": "技能。一个 SKILL.md 文件带 YAML 前置信息，声明一种可调用的能力。按需加载。",
+    "category": "Customization"
+  },
+  "Prompt Template": {
+    "phonetic": "prɒmpt ˈtemplət",
+    "en": "Markdown+YAML file with $1, $@, ${1:-default} substitution, invoked as /name.",
+    "zh": "提示模板。Markdown 文件带 YAML 头，支持变量替换，用 /名字 触发展开。",
+    "category": "Customization"
+  },
+  "System Prompt": {
+    "phonetic": "ˈsɪstəm prɒmpt",
+    "en": "Base instructions prepended to every conversation. Pi's is ~300-500 tokens.",
+    "zh": "系统提示。每次对话开头给模型的基础指令。Pi 的只有 300-500 token，极简。",
+    "category": "Concept"
+  },
+  "Context File": {
+    "phonetic": "ˈkɒntekst faɪl",
+    "en": "AGENTS.md or CLAUDE.md injected via XML tags into the system prompt.",
+    "zh": "上下文文件。AGENTS.md 或 CLAUDE.md，被 XML 标签包裹后注入系统提示。",
+    "category": "Concept"
+  },
+  "OAuth Provider": {
+    "phonetic": "ˈoʊæθ prəˈvaɪdər",
+    "en": "Provider requiring OAuth login. Pi supports 7: anthropic, openai-codex, github-copilot, etc.",
+    "zh": "OAuth 供应商。需要 OAuth 登录的 provider，Pi 支持 7 个：Anthropic、OpenAI Codex、GitHub Copilot 等。",
+    "category": "Auth"
+  },
+  "API Adapter": {
+    "phonetic": "ˈeɪ piː aɪ əˈdæptər",
+    "en": "Protocol-specific request/response translator. Pi has 10 covering all major LLM APIs.",
+    "zh": "API 适配器。把不同 provider 的协议翻译成 Pi 统一格式。Pi 有 10 个覆盖所有主流 LLM API。",
+    "category": "Provider"
+  },
+  "Exponential Backoff": {
+    "phonetic": "ˌekspəˈnenʃəl ˈbækɒf",
+    "en": "Retry strategy with increasing delays: baseDelay * 2^(attempt-1).",
+    "zh": "指数退避。重试时间间隔翻倍增加：基准延迟乘 2 的重试次数减一次方。",
+    "category": "Provider"
+  },
+  "Detached Process": {
+    "phonetic": "dɪˈtætʃt ˈprɒses",
+    "en": "Child process surviving parent exit. Pi spawns bash detached on non-Windows.",
+    "zh": "分离进程。父进程退出后子进程仍存活。Pi 在非 Windows 上这样启动 bash。",
+    "category": "Platform"
+  },
+  "Mutation Queue": {
+    "phonetic": "mjuːˈteɪʃən kjuː",
+    "en": "Per-path serialized file write queue preventing concurrent edits to same file.",
+    "zh": "变更队列。按文件路径串行化写入，防止同一文件被并发改坏。",
+    "category": "Architecture"
+  },
+  "Unified Patch": {
+    "phonetic": "ˈjuːnɪfaɪd pætʃ",
+    "en": "Standard diff format from the edit tool, stored in details field for UI.",
+    "zh": "统一补丁格式。edit 工具产生的标准 diff，存在 details 字段给 UI 显示。",
+    "category": "Tooling"
+  },
+  "NFKC": {
+    "phonetic": "en ef keɪ ˈsiː",
+    "en": "Unicode normalization form KC. Used in fuzzy text matching fallback.",
+    "zh": "Unicode 规范化形式 KC。edit 工具的模糊匹配回退用它处理全角/半角差异。",
+    "category": "Tooling"
+  },
+  "Fork": {
+    "phonetic": "fɔːrk",
+    "en": "Create new session branch from a previous user message. New file, new ID.",
+    "zh": "分叉。从历史用户消息开一条新会话分支，产生新文件和新 ID。",
+    "category": "Session"
+  },
+  "Clone": {
+    "phonetic": "kloʊn",
+    "en": "Duplicate current branch preserving all messages and state into a new session.",
+    "zh": "克隆。把当前分支完整复制成新会话，保留所有消息和状态。",
+    "category": "Session"
+  },
+  "leafId": {
+    "phonetic": "liːf aɪ ˈdiː",
+    "en": "Identifier of the current active node in the session tree.",
+    "zh": "叶节点 ID。会话树里当前所在位置的节点标识。",
+    "category": "Session"
+  },
+  "Thinking Level": {
+    "phonetic": "ˈθɪŋkɪŋ ˈlevəl",
+    "en": "Model reasoning depth: off, minimal, low, medium, high, xhigh, max.",
+    "zh": "思考级别。模型推理深度档位：关、最简、低、中、高、超高、最大。",
+    "category": "Provider"
+  },
+  "Widget": {
+    "phonetic": "ˈwɪdʒɪt",
+    "en": "Extension UI component above/below the editor in interactive mode.",
+    "zh": "小部件。扩展在交互模式编辑器上方或下方放的自定义 UI 组件。",
+    "category": "UI"
+  },
+  "Overlay": {
+    "phonetic": "ˈoʊvərleɪ",
+    "en": "Full-screen custom component with keyboard focus for games/modals.",
+    "zh": "覆盖层。全屏自定义组件，独占键盘焦点，用于游戏或模态对话框。",
+    "category": "UI"
+  },
+  "Hot-Reload": {
+    "phonetic": "hɒt riːˈloʊd",
+    "en": "Runtime file watching with 100ms debounce, applies changes without restart.",
+    "zh": "热重载。运行时监听文件变化，100ms 防抖后应用更改，不用重启 Pi。",
+    "category": "UI"
+  },
+  "OSC 11": {
+    "phonetic": "oʊ es siː ɪˈlevən",
+    "en": "Terminal escape sequence to query background color for auto-theme.",
+    "zh": "OSC 11 转义序列。查询终端背景色的指令，Pi 主题自动切换用它。",
+    "category": "Platform"
+  },
+  "COLORFGBG": {
+    "phonetic": "ˈkʌlər ef ɡiː biː ɡiː",
+    "en": "Environment variable with terminal foreground/background color codes.",
+    "zh": "COLORFGBG 环境变量。部分终端用它报告前景/背景色码，Pi 主题自动切换的备用途径。",
+    "category": "Platform"
+  },
+  "seq": {
+    "phonetic": "siː iː ˈkjuː",
+    "en": "Sequence number in JSONL mutation lines, must be consecutive positive integers.",
+    "zh": "序号。JSONL 变更行里的序列号，必须连续递增，用于重建会话树。",
+    "category": "Data"
+  },
+  "Context Overflow": {
+    "phonetic": "ˈkɒntekst ˈoʊvərfloʊ",
+    "en": "Request exceeds context window. Detected via 20+ regex patterns, 3 cases.",
+    "zh": "上下文溢出。请求超过窗口上限。Pi 用 20+ 正则检测，分 3 种情况。",
+    "category": "Provider"
+  },
+  "Device Code": {
+    "phonetic": "dɪˈvaɪs koʊd",
+    "en": "OAuth flow for devices without browser. User visits URL, enters code shown on screen.",
+    "zh": "设备码流程。无浏览器设备的 OAuth 方式：屏幕显示码，用户去网页输入。GitHub Copilot 登录用这个。",
+    "category": "Auth"
+  },
+  "Credential Store": {
+    "phonetic": "krəˈdenʃəl stɔːr",
+    "en": "~/.pi/agent/auth.json. One type-tagged credential per provider.",
+    "zh": "凭证存储。~/.pi/agent/auth.json 文件，每个 provider 一条带类型标签的凭证。",
+    "category": "Auth"
+  },
+  "Model Catalog": {
+    "phonetic": "ˈmɒdəl ˈkætəlɒɡ",
+    "en": "Static generated list + dynamic refresh + models.json custom entries.",
+    "zh": "模型目录。三层来源：生成器产出的静态列表 + provider 动态刷新 + 用户 models.json 自定义。",
+    "category": "Provider"
+  },
+  "ExtensionAPI": {
+    "phonetic": "ɪkˈstenʃən eɪ piː aɪ",
+    "en": "API object passed to ExtensionFactory: registerTool, registerCommand, on(), etc.",
+    "zh": "扩展 API 对象。传给扩展工厂函数的参数，提供注册工具/命令/事件等全部方法。",
+    "category": "Architecture"
+  },
+  "Workspace": {
+    "phonetic": "ˈwɜːrkspeɪs",
+    "en": "npm workspaces feature. Each entry under packages/ is an independently versioned package sharing one node_modules.",
+    "zh": "工作区。npm monorepo 特性，packages/ 下每个子目录是独立版本号的包，共享一个 node_modules。",
+    "category": "Architecture"
+  },
+  "CBOR": {
+    "phonetic": "ˈsiː bɔːr",
+    "en": "Concise Binary Object Representation. Binary JSON-like format, more compact than text JSON.",
+    "zh": "简洁二进制对象表示。类似 JSON 的二进制格式，比文本 JSON 更紧凑更快。Pi 远程协议用它。",
+    "category": "Data"
+  },
+  "Session Tree": {
+    "phonetic": "ˈseʃən triː",
+    "en": "Pi's tree-structured session format. Every entry has id+parentId, enabling branching without losing history.",
+    "zh": "会话树。Pi 的树状会话结构——每条记录有 id 和 parentId，能分叉不丢历史。所有分支共存于一个 JSONL 文件。",
+    "category": "Session"
+  },
+  "Models Store": {
+    "phonetic": "ˈmɒdəlz stɔːr",
+    "en": "Cache layer for model catalogs. Stores per-provider model lists with ETag/Last-Modified for incremental refresh.",
+    "zh": "模型存储层。缓存 provider 的模型目录，带 ETag/Last-Modified 支持增量刷新，避免重复下载。",
+    "category": "Provider"
+  }
+}
