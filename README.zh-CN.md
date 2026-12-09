@@ -8,4 +8,4 @@ Pi Agent 源码解析 Wiki，基于 VitePress 构建，支持自定义术语内�
 
 ## 许可
 
-[MIT](LICENSE)
+[MIT](https://github.com/int2t05/pi-wiki/blob/main/LICENSE)

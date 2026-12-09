@@ -8,4 +8,4 @@ Pi Agent source-code analysis wiki built with VitePress and custom inline term t
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/int2t05/pi-wiki/blob/main/LICENSE)
